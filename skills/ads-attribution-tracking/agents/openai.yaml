@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ads Attribution & Tracking"
+  short_description: "Configure, audit, verify, and troubleshoot Meta, Google, TikTok, and X Ads attribution and server-side conversions."
+  default_prompt: "Use $ads-attribution-tracking to audit my current ad attribution setup, reuse existing infrastructure where possible, configure what is within permissions, generate manual steps and developer specs for the rest, and verify the conversion pipeline."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,11 @@
+{
+  "name": "@growsight/ads-attribution-tracking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent Skill for end-to-end Meta Ads, Google Ads, TikTok Ads, and X Ads attribution, server-side conversion tracking, and quality diagnostics.",
+  "scripts": {
+    "test": "bun test skills/ads-attribution-tracking/scripts"
+  },
+  "license": "MIT"
+}

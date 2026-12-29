@@ -1,0 +1,61 @@
+# Attribution Inventory (Per-Project Reuse Ledger)
+# Commit a sanitized copy (NO tokens/secrets) in your product repo or ops folder
+# so the agent can decide what to REUSE vs. CREATE NEW on every new ad account.
+
+schema_version: 1
+product:
+  name: ""
+  primary_domain: ""           # e.g. example.com
+  subdomains: []               # e.g. [www.example.com, app.example.com]
+  cookie_domain: ""            # e.g. .example.com (must start with dot for cross-subdomain)
+  timezone: "UTC"              # reporting alignment timezone (e.g. Asia/Shanghai, America/New_York)
+  currency: "USD"
+
+identity_spine:
+  anonymous_device_id: ""      # e.g. posthog $device_id or custom first-party cookie
+  canonical_user_id: ""        # e.g. member_id / user_id
+  click_context_storage: ""    # e.g. first-party HttpOnly/JS cookie + user_attribution DB table
+  captured_click_ids: []       # [fbclid, _fbp, _fbc, gclid, gbraid, wbraid, ttclid, twclid]
+  captured_utms: []            # [utm_source, utm_medium, utm_campaign, utm_term, utm_content]
+
+billing_source_of_truth:
+  provider: "stripe"
+  webhook_endpoint: ""         # e.g. /api/webhooks/stripe
+  customer_metadata_keys: []   # must include member_id
+  checkout_metadata_keys: []   # must include member_id, order_id
+  new_conversion_events: []    # e.g. [subscription_start, credit_pack] (exclude subscription_renewal & $0)
+
+analytics_and_tag_managers:
+  gtm_container_id: ""
+  ga4_measurement_id: ""
+  ga4_property_id: ""
+  first_party_proxy: ""        # e.g. https://e.example.com
+  product_analytics: ""        # e.g. posthog / mixpanel / amplitude
+
+platforms:
+  meta_ads:
+    shared_pixel_id: ""        # REUSE one Pixel/Dataset per product domain across ad accounts
+    capi_enabled: false
+    capi_dedup_key: "order_id" # must match browser fbq(..., { eventID })
+    business_portfolio_id: ""
+    ad_accounts: []            # [{ id, name, owner_type: self|agency, status: active|paused, utm_compliant: bool }]
+  google_ads:
+    gtag_conversion_id: ""     # AW-XXXXXXXXXX
+    auto_tagging_enabled: false
+    enhanced_conversions_web: false
+    offline_conversion_import: false
+    ad_accounts: []            # [{ customer_id, name, owner_type: self|agency, final_url_suffix_compliant: bool }]
+    conversion_actions: []     # [{ name, category, primary: bool, window_days: 30 }]
+  tiktok_ads:
+    pixel_id: ""
+    events_api_enabled: false
+    ad_accounts: []
+  x_ads:
+    pixel_id: ""
+    capi_enabled: false
+    ad_accounts: []
+
+tap_config:
+  installed: false
+  project: ""                  # e.g. myorg/myproduct
+  mounted_sites: []            # e.g. [meta/graph, google/ads, google/analytics, posthog]
